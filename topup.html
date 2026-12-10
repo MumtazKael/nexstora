@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Top up your favorite games at NEXORA Digital Store.">
+    <title>Top Up — NEXORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            NEXORA<span>.</span>
+            <small>DIGITAL TOP UP STORE</small>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="topup.html" class="active">Top Up</a>
+            <a href="membership.html">Membership</a>
+            <a href="orders.html">Order Status</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="topup.html" class="cart">MY CART ↗</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <p class="eyebrow">02 / DIGITAL PURCHASE</p>
+
+    <h1 class="page-title">
+        TOP UP YOUR<br>
+        <span style="color:var(--red)">FAVORITE GAME.</span>
+    </h1>
+
+    <p class="page-description">
+        Select your game, enter your account details,
+        choose a package, and submit your order.
+    </p>
+
+    <section style="margin-top:50px; max-width:850px;">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">STEP 01</p>
+                <h2>SELECT YOUR GAME</h2>
+            </div>
+        </div>
+
+        <div class="game-grid" style="grid-template-columns:repeat(3,1fr);">
+
+            <button class="game-card game-option" data-game="PUBG MOBILE">
+                <div class="game-image pubg">
+                    <span>PUBG</span>
+                </div>
+                <h3>PUBG MOBILE</h3>
+                <p>Unknown Cash</p>
+            </button>
+
+            <button class="game-card game-option" data-game="MOBILE LEGENDS">
+                <div class="game-image mobile-legends">
+                    <span>MLBB</span>
+                </div>
+                <h3>MOBILE LEGENDS</h3>
+                <p>Diamonds</p>
+            </button>
+
+            <button class="game-card game-option" data-game="FREE FIRE">
+                <div class="game-image freefire">
+                    <span>FREE FIRE</span>
+                </div>
+                <h3>FREE FIRE</h3>
+                <p>Diamonds</p>
+            </button>
+
+            <button class="game-card game-option" data-game="GENSHIN IMPACT">
+                <div class="game-image genshin">
+                    <span>GENSHIN</span>
+                </div>
+                <h3>GENSHIN IMPACT</h3>
+                <p>Genesis Crystals</p>
+            </button>
+
+            <button class="game-card game-option" data-game="ROBLOX">
+                <div class="game-image roblox">
+                    <span>ROBLOX</span>
+                </div>
+                <h3>ROBLOX</h3>
+                <p>Robux</p>
+            </button>
+
+        </div>
+
+    </section>
+
+    <section style="margin-top:65px; max-width:650px;">
+
+        <p class="eyebrow">STEP 02</p>
+        <h2 style="margin:12px 0 25px;">ACCOUNT DETAILS</h2>
+
+        <form id="topupForm">
+
+            <label for="game">Selected Game</label>
+            <input
+                type="text"
+                id="game"
+                placeholder="Choose a game above"
+                readonly
+                required
+            >
+
+            <label for="userId">User ID</label>
+            <input
+                type="text"
+                id="userId"
+                placeholder="Enter your User ID"
+                required
+            >
+
+            <label for="serverId">Server ID / Zone ID</label>
+            <input
+                type="text"
+                id="serverId"
+                placeholder="Enter Server ID (if applicable)"
+            >
+
+            <label for="nickname">In-game Nickname</label>
+            <input
+                type="text"
+                id="nickname"
+                placeholder="Your game nickname"
+            >
+
+            <p class="eyebrow" style="margin-top:35px;">
+                STEP 03
+            </p>
+
+            <h2 style="margin:12px 0 20px;">
+                SELECT PACKAGE
+            </h2>
+
+            <label for="package">Choose your package</label>
+
+            <select id="package" required>
+                <option value="">Select a package</option>
+                <option value="Small Package">Small Package</option>
+                <option value="Medium Package">Medium Package</option>
+                <option value="Large Package">Large Package</option>
+                <option value="Premium Package">Premium Package</option>
+            </select>
+
+            <label for="payment">Payment Method</label>
+
+            <select id="payment" required>
+                <option value="">Choose payment method</option>
+                <option value="DANA">DANA</option>
+                <option value="GoPay">GoPay</option>
+                <option value="OVO">OVO</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="QRIS">QRIS</option>
+            </select>
+
+            <button type="submit" class="btn-primary"
+                style="width:100%; border:none; cursor:pointer; margin-top:25px;">
+                CONTINUE ORDER ↗
+            </button>
+
+        </form>
+
+        <p style="color:var(--muted); font-size:11px; line-height:1.8; margin-top:18px;">
+            Please double-check your account information before
+            submitting your order.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <a href="index.html" class="logo">
+                NEXORA<span>.</span>
+            </a>
+            <p>Designed for the next generation of gamers.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="contact.html">Support</a>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2026 NEXORA DIGITAL STORE. ALL RIGHTS RESERVED.
+    </div>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
