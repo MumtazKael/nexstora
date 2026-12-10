@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your NEXORA digital top-up orders.">
+    <title>Order Status — NEXORA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .order-wrapper {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .order-search {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 30px;
+            margin-top: 35px;
+        }
+
+        .order-search h2 {
+            font-size: 23px;
+            margin: 12px 0;
+        }
+
+        .order-search p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .order-search label {
+            display: block;
+            margin: 22px 0 9px;
+            font: 10px 'DM Mono', monospace;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .order-search input {
+            width: 100%;
+            background: #090d12;
+            color: white;
+            border: 1px solid var(--line);
+            padding: 15px;
+            outline: none;
+        }
+
+        .order-search input:focus {
+            border-color: var(--cyan);
+        }
+
+        .order-search button {
+            width: 100%;
+            margin-top: 15px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .tracking-steps {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .tracking-step {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 17px;
+        }
+
+        .tracking-step strong {
+            display: block;
+            font-size: 12px;
+            margin: 12px 0 7px;
+        }
+
+        .tracking-step p {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font: 11px 'DM Mono', monospace;
+        }
+
+        .order-info {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .order-info h3 {
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 11px;
+        }
+
+        .info-row span {
+            color: var(--muted);
+        }
+
+        .info-row strong {
+            text-align: right;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 5px 10px;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font: 9px 'DM Mono', monospace;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .help-card {
+            padding: 22px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+        }
+
+        .help-card h3 {
+            font-size: 14px;
+            margin: 12px 0;
+        }
+
+        .help-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .result-message {
+            padding: 18px;
+            margin-top: 20px;
+            background: #0a1318;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media(max-width:650px) {
+            .tracking-steps {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .order-search {
+                padding: 20px;
+            }
+
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-row {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            NEXORA<span>.</span>
+            <small>DIGITAL TOP UP STORE</small>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="topup.html">Top Up</a>
+            <a href="membership.html">Membership</a>
+            <a href="orders.html" class="active">Order Status</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="topup.html" class="cart">MY CART ↗</a>
+
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <section>
+        <p class="eyebrow">04 / ORDER MANAGEMENT</p>
+
+        <h1 class="page-title">
+            TRACK YOUR<br>
+            <span style="color:var(--red)">ORDER.</span>
+        </h1>
+
+        <p class="page-description">
+            Keep track of your purchase and stay informed
+            about the progress of your digital order.
+            Enter your order reference below to get assistance.
+        </p>
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="order-wrapper">
+
+        <div class="order-search">
+
+            <p class="eyebrow">ORDER LOOKUP</p>
+
+            <h2>WHERE IS MY ORDER?</h2>
+
+            <p>
+                Enter the order reference provided by our
+                administrator after your purchase.
+            </p>
+
+            <form id="orderForm">
+
+                <label for="orderId">
+                    ORDER REFERENCE NUMBER
+                </label>
+
+                <input
+                    type="text"
+                    id="orderId"
+                    placeholder="Example: NX-2026-0001"
+                    required
+                >
+
+                <button type="submit" class="btn-primary">
+                    CHECK ORDER STATUS ↗
+                </button>
+
+            </form>
+
+            <div id="orderResult" class="result-message">
+                Your order information will appear here
+                once a connected order-management system
+                is configured.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROCESS -->
+
+    <section style="margin-top:75px;">
+
+        <p class="eyebrow">HOW IT WORKS</p>
+
+        <h2 style="font-size:32px;margin:13px 0;">
+            ORDER PROCESS
+        </h2>
+
+        <p class="page-description">
+            Understand the typical stages of a digital
+            top-up transaction.
+        </p>
+
+        <div class="tracking-steps">
+
+            <div class="tracking-step">
+                <div class="step-number">01</div>
+                <strong>ORDER PLACED</strong>
+                <p>
+                    Your order details have been submitted
+                    to the store administrator.
+                </p>
+            </div>
+
+            <div class="tracking-step">
+                <div class="step-number">02</div>
+                <strong>PAYMENT REVIEW</strong>
+                <p>
+                    Payment confirmation is checked
+                    by the administrator.
+                </p>
+            </div>
+
+            <div class="tracking-step">
+                <div class="step-number">03</div>
+                <strong>PROCESSING</strong>
+                <p>
+                    The requested digital product
+                    is being processed.
+                </p>
+            </div>
+
+            <div class="tracking-step">
+                <div class="step-number">04</div>
+                <strong>COMPLETED</strong>
+                <p>
+                    The order has been fulfilled
+                    and confirmed.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ORDER DETAILS -->
+
+    <section style="margin-top:75px;">
+
+        <p class="eyebrow">ORDER INFORMATION</p>
+
+        <h2 style="font-size:30px;margin:13px 0;">
+            IMPORTANT DETAILS
+        </h2>
+
+        <div class="order-info">
+
+            <h3>Before contacting support</h3>
+
+            <div class="info-row">
+                <span>Order reference</span>
+                <strong>Keep your order number</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Payment proof</span>
+                <strong>Save your receipt</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Account details</span>
+                <strong>Double-check your ID</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Order confirmation</span>
+                <strong>Contact the administrator</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Live tracking</span>
+                <strong class="status-label">BACKEND REQUIRED</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HELP CENTER -->
+
+    <section style="margin-top:75px;">
+
+        <p class="eyebrow">CUSTOMER ASSISTANCE</p>
+
+        <h2 style="font-size:32px;margin:13px 0;">
+            NEED MORE HELP?
+        </h2>
+
+        <div class="help-grid">
+
+            <div class="help-card">
+                <p class="eyebrow">01 / PAYMENT</p>
+
+                <h3>PAYMENT QUESTIONS</h3>
+
+                <p>
+                    If your payment has been made but
+                    your order has not been confirmed,
+                    keep your receipt and contact the admin.
+                </p>
+
+            </div>
+
+            <div class="help-card">
+                <p class="eyebrow">02 / DELIVERY</p>
+
+                <h3>DELIVERY QUESTIONS</h3>
+
+                <p>
+                    If your digital product has not arrived,
+                    verify your account information and
+                    ask the administrator for assistance.
+                </p>
+
+            </div>
+
+            <div class="help-card">
+                <p class="eyebrow">03 / ACCOUNT</p>
+
+                <h3>ACCOUNT INFORMATION</h3>
+
+                <p>
+                    Make sure your User ID and server
+                    information are correct before submitting
+                    a top-up request.
+                </p>
+
+            </div>
+
+            <div class="help-card">
+                <p class="eyebrow">04 / SUPPORT</p>
+
+                <h3>DIRECT ASSISTANCE</h3>
+
+                <p>
+                    Contact the NEXORA customer service
+                    team and provide your order reference.
+                </p>
+
+                <a href="contact.html"
+                   class="textlink"
+                   style="display:inline-block;margin-top:15px;">
+                    CONTACT SUPPORT ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL CTA -->
+
+    <section class="promo" style="margin-top:80px;">
+
+        <div>
+            <p class="eyebrow">NEXORA CUSTOMER CARE</p>
+
+            <h2>WE'RE HERE TO HELP.</h2>
+
+            <p>
+                Your experience matters.
+                Reach out whenever you need assistance.
+            </p>
+        </div>
+
+        <a href="contact.html" class="btn-primary">
+            GET SUPPORT ↗
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a href="index.html" class="logo">
+                NEXORA<span>.</span>
+            </a>
+
+            <p>
+                Designed for the next generation of gamers.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="topup.html">Top Up</a>
+            <a href="membership.html">Membership</a>
+            <a href="contact.html">Support</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 NEXORA DIGITAL STORE. ALL RIGHTS RESERVED.
+    </div>
+
+</footer>
+
+<script src="app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const form = document.getElementById("orderForm");
+    const result = document.getElementById("orderResult");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const orderId = document
+            .getElementById("orderId")
+            .value.trim();
+
+        if (!orderId) {
+            result.textContent =
+                "Please enter your order reference.";
+            return;
+        }
+
+        result.innerHTML =
+            "<strong style='color:var(--cyan)'>ORDER REFERENCE RECEIVED</strong><br><br>" +
+            "Reference: " + orderId.replace(/[&<>"]/g, "") +
+            "<br><br>" +
+            "This demo website is not connected to a live order database yet. " +
+            "Please contact the administrator to confirm your order status.";
+
+    });
+
+});
+</script>
+
+</body>
+          </html>
+          
